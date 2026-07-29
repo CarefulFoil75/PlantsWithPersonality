@@ -2,7 +2,9 @@
   "required": true,
   "package": "net.carefulfoil75.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "CropBlockMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
