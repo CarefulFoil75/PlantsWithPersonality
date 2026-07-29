@@ -1,0 +1,13 @@
+{
+  "itemGroup.plantswithpersonality": "Example Mod Tab",
+  "block.plantswithpersonality.example_block": "Example Block",
+  "item.plantswithpersonality.example_item": "Example Item",
+
+  "plantswithpersonality.configuration.title": "Plants With Personality Configs",
+  "plantswithpersonality.configuration.section.plantswithpersonality.common.toml": "Plants With Personality Configs",
+  "plantswithpersonality.configuration.section.plantswithpersonality.common.toml.title": "Plants With Personality Configs",
+  "plantswithpersonality.configuration.items": "Item List",
+  "plantswithpersonality.configuration.logDirtBlock": "Log Dirt Block",
+  "plantswithpersonality.configuration.magicNumberIntroduction": "Magic Number Text",
+  "plantswithpersonality.configuration.magicNumber": "Magic Number"
+}
