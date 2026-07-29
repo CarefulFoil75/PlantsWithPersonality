@@ -1,2 +1,2 @@
-# PlantsAndPersonality
+# PlantsWithPersonality
 Minecraft plant mod
