@@ -1,9 +1,0 @@
-{
-    "light": [5, 7, 9, 11, 13, 15, 13, 11, 9, 7, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-    "moisture": [7, 7, 7, 7, 7, 7, 7],
-    "soil": [-1, 1, 2]
-
-    //light 0-15 over 20 minutes
-    //moisture 0-7 over 8 day or lunar phases
-    //soil -15-15 for change in 3 quality numbers every 10 random ticks.
-}
