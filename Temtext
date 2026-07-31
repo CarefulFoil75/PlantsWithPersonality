@@ -1,0 +1,36 @@
+package com.examplemod.init;
+
+import com.examplemod.data.CropGrowthSettings;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+
+public class ModRegistries {
+    // Defines your dynamic datapack registry name: examplemod:crop_growth_settings
+    public static final ResourceKey<Registry<CropGrowthSettings>> CROP_SETTINGS_KEY = 
+        ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath("examplemod", "crop_growth_settings"));
+}
+
+
+
+package com.examplemod;
+
+import com.examplemod.data.CropGrowthSettings;
+import com.examplemod.init.ModRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+
+@Mod("examplemod") // Must match your value in the neoforge.mods.toml
+public class ExampleMod {
+    
+    public ExampleMod(IEventBus modEventBus) {
+        // Register the listener to the mod event bus
+        modEventBus.addListener(this::registerDatapackRegistry);
+    }
+
+    private void registerDatapackRegistry(DataPackRegistryEvent.NewRegistry event) {
+        // Attaches your registry key to its serialization codec configuration
+        event.dataPackRegistry(ModRegistries.CROP_SETTINGS_KEY, CropGrowthSettings.CODEC);
+    }
+}
