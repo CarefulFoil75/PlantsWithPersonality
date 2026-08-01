@@ -56,3 +56,44 @@ public class CropGrowthHandler {
         });
     }
 }
+
+
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.Optional;
+
+public static Optional<GrowingConditions> getConditionsForBlock(BlockGetter getter, BlockState block) {
+    // 1. BlockGetter is an interface; safely check if it can provide RegistryAccess
+    if (getter instanceof RegistryAccess.Provider registryProvider) {
+        RegistryAccess registryAccess = registryProvider.registryAccess();
+        
+        try {
+            // 2. Fetch your custom lookup layer
+            HolderLookup.RegistryLookup<GrowingConditions> registry = 
+                registryAccess.lookupOrThrow(GROWING_CONDITIONS_KEY);
+            
+            // 3. Fetch the block identifier
+            Identifier blockId = registryAccess
+                .lookupOrThrow(Registries.BLOCK)
+                .getKey(block.getBlock())
+                .map(ResourceKey::location)
+                .orElse(null);
+
+            if (blockId != null) {
+                ResourceKey<GrowingConditions> dataKey = ResourceKey.create(GROWING_CONDITIONS_KEY, blockId);
+                return registry.get(dataKey).map(Holder::value);
+            }
+        } catch (IllegalStateException e) {
+            return Optional.empty(); // Failsafe if dynamic registries aren't loaded yet
+        }
+    }
+    
+    return Optional.empty();
+}
