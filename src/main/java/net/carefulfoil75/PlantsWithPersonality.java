@@ -1,5 +1,8 @@
 package net.carefulfoil75;
 
+import net.carefulfoil75.core.GrowingConditions;
+import net.carefulfoil75.init.ModRegistries;
+import net.neoforged.neoforge.registries.*;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -26,10 +29,6 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(PlantsWithPersonality.MOD_ID)
@@ -51,6 +50,8 @@ public class PlantsWithPersonality {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        modEventBus.addListener(this::registerDatapackRegistry);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -63,5 +64,10 @@ public class PlantsWithPersonality {
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
+    }
+
+    private void registerDatapackRegistry(DataPackRegistryEvent.NewRegistry event) {
+        // Attaches your registry key to its serialization codec configuration
+        event.dataPackRegistry(ModRegistries.GROWING_CONDITIONS_KEY, GrowingConditions.CODEC);
     }
 }

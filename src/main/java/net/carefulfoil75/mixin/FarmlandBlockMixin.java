@@ -35,17 +35,13 @@ public class FarmlandBlockMixin {
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int moistureMax = 0;
         int tempMoistureMax = 0;
-        for(BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-4, 0, -4), pos.offset(4, 1, 4))) {
+        for(BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-8, 0, -8), pos.offset(8, 1, 8))) {
             if (state.canBeHydrated(level, pos, level.getFluidState(blockPos), blockPos)) {
                 BlockPos waterDist = blockPos.subtract(pos);
                 tempMoistureMax = 8 - (Math.abs(waterDist.getX()) + Math.abs(waterDist.getY()) + Math.abs(waterDist.getZ()));
                 if(tempMoistureMax > moistureMax)
                 {
                     moistureMax = tempMoistureMax;
-                    System.out.println("Current moistureMax: " + moistureMax);
-                    System.out.println("Current X: " + Math.abs(waterDist.getX()));
-                    System.out.println("Current Y: " + Math.abs(waterDist.getY()));
-                    System.out.println("Current Z: " + Math.abs(waterDist.getZ()));
                 }
             }
         }
@@ -67,7 +63,6 @@ public class FarmlandBlockMixin {
         {
             turnToDirt((Entity)null, state, level, pos);
         }
-        System.out.println("Current moisture: " + moisture);
 
     }
 

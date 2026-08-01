@@ -1,5 +1,7 @@
 package net.carefulfoil75.mixin;
 
+import net.carefulfoil75.core.GrowingConditions;
+import net.carefulfoil75.core.GrowingConditionsLookup;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +17,11 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
+import java.util.Optional;
+
+import static net.minecraft.world.level.block.FarmlandBlock.MOISTURE;
 
 @Mixin(CropBlock.class)
 public class CropBlockMixin {
@@ -34,11 +41,25 @@ public class CropBlockMixin {
         long day = client.level.getGameTime() / 24000L;
         short moonPhase = (short) (day % 8);
         //data
-        int[] waterPreference = {7, 7, 7, 7, 7, 7, 7, 7};
-        //add water level
-        short waterLevel = 2;
 
-        speed *= (((float) (15 - Math.abs(waterLevel - waterPreference[moonPhase]))) / 15);
+        //add water level
+        int[] lightCondition = new int[]{7, 7, 7, 7, 7, 7, 7, 7};
+        int[] waterCondition = new int[]{7, 7, 7, 7, 7, 7, 7, 7};
+        int[] soilCondition = new int[]{7, 7, 7, 7, 7, 7, 7, 7};
+
+        BlockState belowState = level.getBlockState(below);
+        int moisture = (Integer)belowState.getValue(MOISTURE);
+
+        Optional<GrowingConditions> conditionsOpt = GrowingConditionsLookup.getConditionsForBlock(level, belowState);
+
+        if(!conditionsOpt.isEmpty())
+        {
+            lightCondition = conditionsOpt.get().moisture().stream().mapToInt(Integer::intValue).toArray();;
+            waterCondition = conditionsOpt.get().moisture().stream().mapToInt(Integer::intValue).toArray();;
+            soilCondition = conditionsOpt.get().moisture().stream().mapToInt(Integer::intValue).toArray();;
+        }
+
+        speed *= (((float) (15 - Math.abs(moisture - waterCondition[moonPhase]))) / 15);
 
         System.out.println("speed: " + speed);
         System.out.println("day: " + day);
